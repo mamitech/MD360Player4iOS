@@ -11,7 +11,11 @@
 
 
 #define MDVR_RAW_NAME @ "vrlibraw.bundle"
+#ifdef SWIFT_PACKAGE
+#define MDVR_RAW_PATH [[SWIFTPM_MODULE_BUNDLE resourcePath] stringByAppendingPathComponent: MDVR_RAW_NAME]
+#else
 #define MDVR_RAW_PATH [[[NSBundle bundleForClass: [self class]] resourcePath] stringByAppendingPathComponent: MDVR_RAW_NAME]
+#endif
 #define MDVR_RAW [NSBundle bundleWithPath: MDVR_RAW_PATH]
 #define MULTI_SCREEN_SIZE 2
 
